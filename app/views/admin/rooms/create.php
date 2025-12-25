@@ -1,0 +1,19 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 max-w-xl">
+    <h2 class="text-lg font-semibold mb-4">New Room</h2>
+    <?php if (!empty($error)): ?>
+        <div class="mb-4 rounded-lg bg-red-50 border border-red-200 text-red-700 px-4 py-3 text-sm">
+            <?= esc($error) ?>
+        </div>
+    <?php endif; ?>
+    <form method="post" action="<?= esc(url('/admin/rooms/store')) ?>" class="space-y-4">
+        <div>
+            <label class="block text-sm font-medium text-slate-700" for="name">Room Name</label>
+            <input class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" id="name" name="name" type="text" required>
+        </div>
+        <div class="flex gap-3">
+            <button class="px-4 py-2 rounded-lg bg-slate-900 text-white hover:bg-slate-800" type="submit">Save</button>
+            <a class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50" href="<?= esc(url('/admin/rooms')) ?>">Cancel</a>
+        </div>
+    </form>
+</div>
+
